@@ -1,3 +1,4 @@
+import e from "express";
 import Employe from "../Model/employe.js";
 
 // Generate random 6-digit password
@@ -48,6 +49,37 @@ export const login = async (req, res) => {
     }
   } catch (error) {
     return res.status(500).send({ message: "Internal Server Error" });
+  }
+};
+
+export const createEmploye= async (req, res) => {
+  try {
+    const { firstName, lastName, email, password,doj,employeId } = req.body;
+    const existingEmploye = await Employe.findOne({ email: email });
+    if (existingEmploye) {
+      return res.status(400).json({ message: "Email already exists" });
+    }
+
+    if(!employeId){
+      employeId =await generateEmployeeId();
+    }
+
+    const newEmploye = new Employe({
+      firstName,
+      lastName,
+      email,
+      password,
+      doj,
+      employeId,
+    });
+
+    await newEmploye.save();
+
+    return res
+      .status(201)
+      .json({ message: "Employee Created Successfully", employe: newEmploye });
+  } catch (error) {
+    return res.status(500).json({ message: "Internal Server Error" });
   }
 };
 

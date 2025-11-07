@@ -18,6 +18,10 @@ const employeSchema = new mongoose.Schema({
     type: String,
     required: true
   },
+  doj:{
+    type: Date,
+    default: Date.now
+  },
   employeId: {
     type: String,
     required: true,
